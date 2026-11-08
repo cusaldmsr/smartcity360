@@ -1,0 +1,65 @@
+@startuml
+title SmartCity360 - Part B: Composite Pattern
+skinparam classAttributeIconSize 0
+
+interface CityComponent <<Component>> {
+  +getId(): String
+  +getName(): String
+  +getType(): ZoneType
+  +shutdownPower(): void
+  +restorePower(): void
+  +reportUsage(): double
+  +countBuildings(): int
+  +getPowerStatus(): PowerStatus
+}
+
+class Building <<Leaf>> {
+  -id: String
+  -name: String
+  -usageKwh: double
+  -powered: boolean
+  +shutdownPower(): void
+  +restorePower(): void
+  +reportUsage(): double
+}
+
+class Zone <<Composite>> {
+  -id: String
+  -name: String
+  -type: ZoneType
+  -children: List<CityComponent>
+  +add(child: CityComponent): void
+  +remove(childId: String): boolean
+  +getChildren(): List<CityComponent>
+  +shutdownPower(): void
+  +restorePower(): void
+  +reportUsage(): double
+}
+
+enum ZoneType {
+  CITY
+  DISTRICT
+  STREET
+  BUILDING
+  +childType(): ZoneType
+}
+
+class ZoneService <<Client>> {
+  -city: Zone
+  +shutdown(id: String): String
+  +report(id: String): String
+  +add(parentId, name, usage): String
+}
+
+CityComponent <|.. Building
+CityComponent <|.. Zone
+Zone "1" o-- "0..*" CityComponent : children
+CityComponent ..> ZoneType
+ZoneService --> CityComponent : uses uniformly
+ZoneService --> Zone : root city
+
+note right of Zone
+  shutdownPower(): children.forEach(shutdownPower)
+  reportUsage(): sum of children's reportUsage()
+end note
+@enduml

@@ -17,7 +17,7 @@
       <h5 class="card-title">B. Smart Zones</h5>
       <p class="card-text">City, district, street and building hierarchy.</p>
       <span class="badge text-bg-secondary mb-3">Composite</span><br>
-      <button class="btn btn-outline-secondary" disabled>Coming soon</button>
+      <a href="${pageContext.request.contextPath}/zones" class="btn btn-primary">Open</a>
     </div></div>
   </div>
   <div class="col-md-4">
