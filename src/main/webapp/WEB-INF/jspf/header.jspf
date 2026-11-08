@@ -13,10 +13,10 @@
     <a class="navbar-brand" href="${pageContext.request.contextPath}/index.jsp">SmartCity360</a>
     <div class="navbar-nav">
       <a class="nav-link" href="${pageContext.request.contextPath}/energy">Energy Streams</a>
-      <a class="nav-link disabled">Zones</a>
-      <a class="nav-link disabled">Complaints</a>
-      <a class="nav-link disabled">Streetlights</a>
-      <a class="nav-link disabled">Policies</a>
+      <a class="nav-link" href="${pageContext.request.contextPath}/zones">Zones</a>
+      <a class="nav-link" href="${pageContext.request.contextPath}/complaints">Complaints</a>
+      <a class="nav-link" href="${pageContext.request.contextPath}/streetlights">Streetlights</a>
+      <a class="nav-link" href="${pageContext.request.contextPath}/policies">Policies</a>
     </div>
   </div>
 </nav>
