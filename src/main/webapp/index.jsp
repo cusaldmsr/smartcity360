@@ -41,7 +41,7 @@
       <h5 class="card-title">E. City Policies</h5>
       <p class="card-text">Evaluate rules written in a mini-language.</p>
       <span class="badge text-bg-secondary mb-3">Interpreter</span><br>
-      <button class="btn btn-outline-secondary" disabled>Coming soon</button>
+      <a href="${pageContext.request.contextPath}/policies" class="btn btn-primary">Open</a>
     </div></div>
   </div>
 </div>
