@@ -1,0 +1,54 @@
+@startuml
+title SmartCity360 - Part D: Flyweight Pattern
+skinparam classAttributeIconSize 0
+
+class StreetLightType <<Flyweight>> {
+  -model: String
+  -wattage: int
+  -bulbType: String
+  -schedule: String
+  -firmwareProfile: byte[512]
+  <<intrinsic, shared, immutable>>
+}
+
+class StreetLightTypeFactory <<FlyweightFactory>> {
+  -cache: Map<String, StreetLightType>
+  +get(model, wattage, bulbType, schedule): StreetLightType
+  +typeCount(): int
+}
+
+class StreetLight <<Context>> {
+  -id: int
+  -latitude: double
+  -longitude: double
+  -on: boolean
+  -type: StreetLightType
+  +switchOn(): void
+  +switchOff(): void
+  +describe(): String
+  <<extrinsic, unique per light>>
+}
+
+class NaiveStreetLight <<Baseline, no pattern>> {
+  -id, latitude, longitude, on
+  -model, wattage, bulbType, schedule
+  -firmwareProfile: byte[512]
+}
+
+class StreetLightService <<Client>> {
+  +generate(n, compareNaive): Comparison
+  +switchAll(on): String
+}
+
+StreetLightTypeFactory "1" o-- "*" StreetLightType : caches
+StreetLight "*" --> "1" StreetLightType : shares
+StreetLightTypeFactory ..> StreetLightType : creates once
+StreetLightService ..> StreetLightTypeFactory : asks for types
+StreetLightService ..> StreetLight : creates N
+StreetLightService ..> NaiveStreetLight : creates N (measurement only)
+
+note right of StreetLight
+  10,000 lights -> 10,000 StreetLight objects
+  but only 4 StreetLightType objects
+end note
+@enduml
