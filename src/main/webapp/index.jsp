@@ -25,7 +25,7 @@
       <h5 class="card-title">C. Complaints</h5>
       <p class="card-text">Escalate by severity from staff to city manager.</p>
       <span class="badge text-bg-secondary mb-3">Chain of Responsibility</span><br>
-      <button class="btn btn-outline-secondary" disabled>Coming soon</button>
+      <a href="${pageContext.request.contextPath}/complaints" class="btn btn-primary">Open</a>
     </div></div>
   </div>
   <div class="col-md-4">
