@@ -42,14 +42,14 @@
       <table class="table table-sm mb-0 align-middle">
         <thead><tr><th>#</th><th>Layer</th><th>Output after this layer</th><th>Length</th></tr></thead>
         <tbody>
-          <c:forEach var="s" items="${result.steps}" varStatus="st">
-            <tr>
-              <td>${st.index}</td>
-              <td><c:out value="${s.layer}"/></td>
-              <td style="word-break:break-all"><code><c:out value="${s.output}"/></code></td>
-              <td>${s.length}</td>
-            </tr>
-          </c:forEach>
+        <c:forEach var="s" items="${result.steps}" varStatus="st">
+          <tr>
+            <td>${st.index}</td>
+            <td><c:out value="${s.layer}"/></td>
+            <td style="word-break:break-all"><code><c:out value="${s.output}"/></code></td>
+            <td>${s.length}</td>
+          </tr>
+        </c:forEach>
         </tbody>
       </table>
     </div>
