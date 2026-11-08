@@ -1,0 +1,57 @@
+@startuml
+title SmartCity360 - Part C: Chain of Responsibility
+skinparam classAttributeIconSize 0
+
+abstract class ComplaintHandler <<Handler>> {
+  -next: ComplaintHandler
+  +setNext(next): ComplaintHandler
+  +handle(c: Complaint): void {final}
+  #canHandle(c: Complaint): boolean
+  +roleName(): String
+  +maxSeverity(): int
+  #resolution(c: Complaint): String
+}
+
+class LocalStaffHandler <<ConcreteHandler>> {
+  +maxSeverity(): 3
+}
+class SupervisorHandler <<ConcreteHandler>> {
+  +maxSeverity(): 7
+}
+class CityManagerHandler <<ConcreteHandler>> {
+  +maxSeverity(): 10
+}
+
+class Complaint <<Request>> {
+  -id: int
+  -severity: int
+  -status: ComplaintStatus
+  -trail: List<TrailEntry>
+  +addTrail(handler, action, note): void
+  +markResolved(by: String): void
+  +markUnhandled(): void
+}
+
+class ComplaintService <<Client>> {
+  -buildChain(): ComplaintHandler
+  +submit(...): Complaint
+  +configure(local, supervisor, manager): void
+}
+
+class Severity {
+  {static} LOCAL_STAFF_MAX = 3
+  {static} SUPERVISOR_MAX = 7
+  {static} CITY_MANAGER_MAX = 10
+}
+
+ComplaintHandler <|-- LocalStaffHandler
+ComplaintHandler <|-- SupervisorHandler
+ComplaintHandler <|-- CityManagerHandler
+ComplaintHandler "1" --> "0..1" ComplaintHandler : next
+ComplaintHandler ..> Complaint : handles
+ComplaintService ..> ComplaintHandler : builds chain, calls handle()
+ComplaintService ..> Complaint : creates
+LocalStaffHandler ..> Severity
+SupervisorHandler ..> Severity
+CityManagerHandler ..> Severity
+@enduml
