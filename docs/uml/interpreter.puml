@@ -1,0 +1,97 @@
+@startuml
+title SmartCity360 - Part E: Interpreter Pattern
+skinparam classAttributeIconSize 0
+
+interface Expression <<AbstractExpression>> {
+  +interpret(context: Context): boolean
+  +toTree(depth: int): String
+  +collectVariables(out: Map): void
+}
+
+abstract class ComparisonExpression <<TerminalExpression>> {
+  #variable: String
+  #literalText: String
+  #literalNumber: Double
+  +interpret(context: Context): boolean
+  #compareNumbers(actual, expected): boolean
+  #compareText(actual, expected): boolean
+}
+
+class GreaterThanExpression
+class GreaterOrEqualExpression
+class LessThanExpression
+class LessOrEqualExpression
+class EqualsExpression
+class NotEqualsExpression
+
+class AndExpression <<NonTerminalExpression>> {
+  -left: Expression
+  -right: Expression
+  +interpret(context): boolean
+}
+class OrExpression <<NonTerminalExpression>> {
+  -left: Expression
+  -right: Expression
+  +interpret(context): boolean
+}
+class NotExpression <<NonTerminalExpression>> {
+  -inner: Expression
+  +interpret(context): boolean
+}
+
+class Context {
+  -variables: Map<String,Object>
+  +set(name, value): void
+  +get(name): Object
+  {static} +fromText(text): Context
+}
+
+class Tokenizer {
+  {static} +tokenize(text): List<Token>
+}
+
+class RuleParser <<Parser / Client>> {
+  {static} +parse(text): Expression
+  -orExpr(): Expression
+  -andExpr(): Expression
+  -notExpr(): Expression
+  -primary(): Expression
+  -comparison(): Expression
+}
+
+class PolicyRule {
+  -name: String
+  -ruleText: String
+  -expression: Expression
+  +violatedBy(ctx): boolean
+}
+
+class PolicyService {
+  +save(name, ruleText, description): String
+  +evaluate(ruleText, contextText): Evaluation
+  +checkAll(contextText): List<CheckRow>
+}
+
+Expression <|.. ComparisonExpression
+Expression <|.. AndExpression
+Expression <|.. OrExpression
+Expression <|.. NotExpression
+ComparisonExpression <|-- GreaterThanExpression
+ComparisonExpression <|-- GreaterOrEqualExpression
+ComparisonExpression <|-- LessThanExpression
+ComparisonExpression <|-- LessOrEqualExpression
+ComparisonExpression <|-- EqualsExpression
+ComparisonExpression <|-- NotEqualsExpression
+
+AndExpression o--> "2" Expression
+OrExpression o--> "2" Expression
+NotExpression o--> "1" Expression
+
+Expression ..> Context : reads
+RuleParser ..> Tokenizer : uses
+RuleParser ..> Expression : builds tree
+PolicyRule o--> Expression
+PolicyService o--> "*" PolicyRule
+PolicyService ..> RuleParser
+PolicyService ..> Context
+@enduml
