@@ -33,7 +33,7 @@
       <h5 class="card-title">D. Streetlights</h5>
       <p class="card-text">Thousands of lights with shared configuration.</p>
       <span class="badge text-bg-secondary mb-3">Flyweight</span><br>
-      <button class="btn btn-outline-secondary" disabled>Coming soon</button>
+      <a href="${pageContext.request.contextPath}/streetlights" class="btn btn-primary">Open</a>
     </div></div>
   </div>
   <div class="col-md-4">
