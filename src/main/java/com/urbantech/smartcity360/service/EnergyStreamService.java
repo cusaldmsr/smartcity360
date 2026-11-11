@@ -5,10 +5,10 @@ import com.urbantech.smartcity360.decorator.*;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Builds the decorator chain dynamically from the user's choices. */
+// Builds the decorator chain dynamically from the user's choices.
 public class EnergyStreamService {
 
-    /** One row in the result table. */
+    // One row in the result table.
     public static class Step {
         private final String layer, output;
         private final int length;
@@ -28,7 +28,7 @@ public class EnergyStreamService {
         public List<Step> getSteps() { return steps; }
     }
 
-    /** Layers are applied inside-out in this order: Compression, Encryption, Authentication. */
+    // Layers are applied inside-out in this order: Compression, Encryption, Authentication.
     public Result run(String meterId, String reading, boolean compress, boolean encrypt, boolean authenticate) {
         DataStream stream = new EnergyMeterStream(meterId);          // core, untouched
         if (compress)     stream = new CompressionDecorator(stream);

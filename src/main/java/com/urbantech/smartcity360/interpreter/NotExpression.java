@@ -2,7 +2,7 @@ package com.urbantech.smartcity360.interpreter;
 
 import java.util.Map;
 
-/** Non-terminal expression: negates its single operand. */
+//Non-terminal expression: negates its single operand.
 public class NotExpression implements Expression {
     private final Expression inner;
     public NotExpression(Expression inner) { this.inner = inner; }

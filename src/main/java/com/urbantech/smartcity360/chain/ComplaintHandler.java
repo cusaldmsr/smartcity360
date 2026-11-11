@@ -1,13 +1,8 @@
 package com.urbantech.smartcity360.chain;
 
-/**
- * Handler: each link decides to resolve the complaint or pass it on.
- * The sender never knows which handler will finish the job.
- */
 public abstract class ComplaintHandler {
     private ComplaintHandler next;
 
-    /** Returns the handler passed in, so links can be chained fluently. */
     public ComplaintHandler setNext(ComplaintHandler next) {
         this.next = next;
         return next;

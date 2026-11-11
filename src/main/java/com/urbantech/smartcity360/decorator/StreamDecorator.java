@@ -1,9 +1,6 @@
 package com.urbantech.smartcity360.decorator;
 
-/**
- * Base Decorator: holds the wrapped DataStream and uses the Template Method idea.
- * process() always delegates inward first, then applies this layer's transformation.
- */
+//Base Decorator: holds the wrapped DataStream and uses the Template Method idea.
 public abstract class StreamDecorator implements DataStream {
     protected final DataStream wrapped;
     private String lastOutput;               // lets the UI show what each layer produced

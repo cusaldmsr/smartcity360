@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/** Holds the in-memory city tree (shared by all users) and exposes operations by node id. */
+// Holds the in-memory city tree (shared by all users) and exposes operations by node id.
 public class ZoneService {
     private static final ZoneService INSTANCE = new ZoneService();
     public static ZoneService getInstance() { return INSTANCE; }
@@ -14,7 +14,7 @@ public class ZoneService {
     private final AtomicInteger seq = new AtomicInteger();
     private final Zone city;
 
-    /** Flattened row for the JSP (JSP cannot recurse easily, so we pre-order the tree). */
+    // Flattened row for the JSP (JSP cannot recurse easily, so we pre-order the tree).
     public static class Row {
         private final String id, name, typeLabel, usage, status, badge;
         private final int depth;
@@ -41,7 +41,7 @@ public class ZoneService {
         public boolean isRoot() { return root; }
     }
 
-    /** Option for the "add under" drop-down. */
+    // Option for the "add under" drop-down.
     public static class ParentOption {
         private final String id, label;
         ParentOption(String id, String label) { this.id = id; this.label = label; }

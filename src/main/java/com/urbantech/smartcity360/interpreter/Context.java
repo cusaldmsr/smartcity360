@@ -3,7 +3,7 @@ package com.urbantech.smartcity360.interpreter;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Context: the global information the interpreter reads (noise, time, zone, ...). */
+//Context: the global information the interpreter reads (noise, time, zone, ...).
 public class Context {
     private final Map<String, Object> variables = new HashMap<>();
 
@@ -15,7 +15,7 @@ public class Context {
         return v;
     }
 
-    /** Parses "noise=75, time=23, zone=RESIDENTIAL" (commas or new lines). Numbers become Double. */
+    //Parses "noise=75, time=23, zone=RESIDENTIAL" (commas or new lines). Numbers become Double.
     public static Context fromText(String text) {
         Context ctx = new Context();
         if (text == null || text.isBlank()) return ctx;

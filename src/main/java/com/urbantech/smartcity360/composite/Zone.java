@@ -4,10 +4,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/**
- * Composite: City, District and Street are all Zones. A Zone stores child components
- * and forwards every operation to them, so a command works at any level.
- */
 public class Zone implements CityComponent {
     private final String id, name;
     private final ZoneType type;
@@ -18,7 +14,7 @@ public class Zone implements CityComponent {
         this.id = id; this.name = name; this.type = type;
     }
 
-    /** Child management exists only on Zone (the "safe" Composite variant). */
+    // Child management exists only on Zone (the "safe" Composite variant).
     public void add(CityComponent child) {
         if (child.getType() != type.childType())
             throw new IllegalArgumentException(type.getLabel() + " can only contain "
@@ -26,7 +22,7 @@ public class Zone implements CityComponent {
         children.add(child);
     }
 
-    /** Removes a descendant by id, searching recursively. */
+    //Removes a descendant by id, searching recursively.
     public boolean remove(String childId) {
         if (children.removeIf(c -> c.getId().equals(childId))) return true;
         for (CityComponent c : children)

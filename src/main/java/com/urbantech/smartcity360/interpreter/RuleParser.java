@@ -5,19 +5,7 @@ import com.urbantech.smartcity360.interpreter.Tokenizer.Type;
 
 import java.util.List;
 
-/**
- * Step 2 of parsing: a recursive descent parser. One method per grammar rule,
- * so the shape of the code mirrors the grammar. Precedence: NOT > AND > OR.
- *
- *   rule       := orExpr
- *   orExpr     := andExpr ( "OR" andExpr )*
- *   andExpr    := notExpr ( "AND" notExpr )*
- *   notExpr    := "NOT" notExpr | primary
- *   primary    := "(" orExpr ")" | comparison
- *   comparison := VARIABLE operator value
- *   operator   := ">" | ">=" | "<" | "<=" | "==" | "!="
- *   value      := NUMBER | WORD | "text"
- */
+
 public final class RuleParser {
     private final List<Token> tokens;
     private int p = 0;

@@ -1,6 +1,6 @@
 package com.urbantech.smartcity360.decorator;
 
-/** Concrete Component: the core logic. It is never modified when new layers are added. */
+//Concrete Component: the core logic. It is never modified when new layers are added.
 public class EnergyMeterStream implements DataStream {
     private final String meterId;
 

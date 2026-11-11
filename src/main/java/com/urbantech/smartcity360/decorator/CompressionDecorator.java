@@ -5,7 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.zip.GZIPOutputStream;
 
-/** Concrete Decorator: GZIP compression (Base64 encoded so it stays text). */
+//Concrete Decorator: GZIP compression (Base64 encoded so it stays text).
 public class CompressionDecorator extends StreamDecorator {
     public CompressionDecorator(DataStream wrapped) { super(wrapped); }
 

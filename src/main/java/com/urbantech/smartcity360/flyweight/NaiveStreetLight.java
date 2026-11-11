@@ -2,10 +2,6 @@ package com.urbantech.smartcity360.flyweight;
 
 import java.util.Arrays;
 
-/**
- * Baseline WITHOUT the pattern: every light stores its own copy of the shared
- * configuration. Used only to measure what Flyweight saves.
- */
 public class NaiveStreetLight {
     private final int id;
     private final double latitude, longitude;

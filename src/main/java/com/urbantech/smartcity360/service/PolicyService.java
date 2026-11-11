@@ -7,7 +7,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** Stores city policies in memory and evaluates DSL text on demand. Rules can change at runtime. */
+// Stores city policies in memory and evaluates DSL text on demand. Rules can change at runtime.
 public class PolicyService {
     private static final PolicyService INSTANCE = new PolicyService();
     public static PolicyService getInstance() { return INSTANCE; }
@@ -17,7 +17,7 @@ public class PolicyService {
 
     private final Map<String, PolicyRule> policies = new LinkedHashMap<>();
 
-    /** Result of evaluating one rule in the playground. Errors are captured, never thrown to the UI. */
+    // Result of evaluating one rule in the playground. Errors are captured, never thrown to the UI.
     public static class Evaluation {
         private final String ruleText, contextText;
         private String error, caret, normalized, tree;
@@ -90,7 +90,7 @@ public class PolicyService {
         return ev;
     }
 
-    /** Runs every saved policy against one context; policies lacking inputs are skipped, not failed. */
+    // Runs every saved policy against one context; policies lacking inputs are skipped, not failed.
     public synchronized List<CheckRow> checkAll(String contextText) {
         Context ctx;
         try { ctx = Context.fromText(contextText); }

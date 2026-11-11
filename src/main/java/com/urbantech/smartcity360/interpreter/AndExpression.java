@@ -2,7 +2,7 @@ package com.urbantech.smartcity360.interpreter;
 
 import java.util.Map;
 
-/** Non-terminal expression: true only if both operands are true (short-circuit). */
+//Non-terminal expression: true only if both operands are true (short-circuit).
 public class AndExpression implements Expression {
     private final Expression left, right;
     public AndExpression(Expression left, Expression right) { this.left = left; this.right = right; }
