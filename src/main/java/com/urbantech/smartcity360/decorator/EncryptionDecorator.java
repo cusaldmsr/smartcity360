@@ -8,7 +8,7 @@ import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
 import java.util.Base64;
 
-/** Concrete Decorator: AES-256-GCM encryption. Demo key only; use a key store in production. */
+//Concrete Decorator: AES-256-GCM encryption.
 public class EncryptionDecorator extends StreamDecorator {
     private static final byte[] KEY = "SmartCity360-Demo-Key-32-Bytes!!".getBytes(StandardCharsets.UTF_8);
     private static final SecureRandom RANDOM = new SecureRandom();

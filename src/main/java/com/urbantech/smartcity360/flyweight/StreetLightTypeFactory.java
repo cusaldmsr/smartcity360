@@ -4,7 +4,7 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Flyweight Factory: guarantees that equal configurations share one StreetLightType. */
+//Flyweight Factory: guarantees that equal configurations share one StreetLightType.
 public class StreetLightTypeFactory {
     private final Map<String, StreetLightType> cache = new HashMap<>();
     private long lookups = 0, hits = 0;

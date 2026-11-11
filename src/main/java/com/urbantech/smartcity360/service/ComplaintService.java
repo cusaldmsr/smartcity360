@@ -4,7 +4,7 @@ import com.urbantech.smartcity360.chain.*;
 
 import java.util.*;
 
-/** Stores complaints in memory and builds the handler chain from the current configuration. */
+//Stores complaints in memory and builds the handler chain from the current configuration.
 public class ComplaintService {
     private static final ComplaintService INSTANCE = new ComplaintService();
     public static ComplaintService getInstance() { return INSTANCE; }
@@ -15,7 +15,7 @@ public class ComplaintService {
 
     private ComplaintService() { }
 
-    /** Builds the chain at runtime: the escalation path is data, not hard-coded logic. */
+    // Builds the chain at runtime: the escalation path is data, not hard-coded logic.
     private ComplaintHandler buildChain() {
         ComplaintHandler head = null, tail = null;
         List<ComplaintHandler> active = new ArrayList<>();

@@ -68,7 +68,7 @@
                     </div>
                     <div class="mt-2"><button class="btn btn-sm btn-outline-primary">Apply</button></div>
                 </form>
-                <div class="small text-muted mt-2">Untick City Manager and submit severity 9 to see an unhandled request.</div>
+<%--                <div class="small text-muted mt-2">Untick City Manager and submit severity 9 to see an unhandled request.</div>--%>
             </div>
         </div>
         <div class="card shadow-sm">

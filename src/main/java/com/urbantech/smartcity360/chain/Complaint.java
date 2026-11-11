@@ -6,11 +6,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-/** The request object that travels along the chain, collecting an audit trail. */
+//The request object that travels along the chain, collecting an audit trail.
 public class Complaint {
     private static final DateTimeFormatter FMT = DateTimeFormatter.ofPattern("HH:mm:ss");
 
-    /** One step in the escalation trail (traceability). */
+    //One step in the escalation trail (traceability).
     public static class TrailEntry {
         private final String handler, action, note, time;
         TrailEntry(String handler, String action, String note) {

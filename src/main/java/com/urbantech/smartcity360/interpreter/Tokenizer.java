@@ -3,7 +3,7 @@ package com.urbantech.smartcity360.interpreter;
 import java.util.ArrayList;
 import java.util.List;
 
-/** Step 1 of parsing: turns the rule text into tokens, remembering each position for error messages. */
+
 public final class Tokenizer {
     public enum Type { NUMBER, WORD, STRING, OP, LPAREN, RPAREN, EOF }
 

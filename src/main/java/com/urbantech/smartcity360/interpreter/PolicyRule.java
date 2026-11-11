@@ -4,7 +4,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-/** A named city policy: DSL text plus its parsed expression tree. A TRUE result means a violation. */
+//A named city policy: DSL text plus its parsed expression tree. A TRUE result means a violation.
 public class PolicyRule {
     private final String name, ruleText, description;
     private final Expression expression;

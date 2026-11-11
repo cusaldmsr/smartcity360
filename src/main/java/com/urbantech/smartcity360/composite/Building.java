@@ -1,6 +1,5 @@
 package com.urbantech.smartcity360.composite;
 
-/** Leaf: has no children and does the real work itself. */
 public class Building implements CityComponent {
     private final String id, name;
     private final double usageKwh;

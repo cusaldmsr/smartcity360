@@ -23,7 +23,7 @@ public class StreetLight {
     public boolean isOn() { return on; }
     public StreetLightType getType() { return type; }
 
-    /** Shared data is read from the flyweight, unique data from this object. */
+    //Shared data is read from the flyweight, unique data from this object.
     public String describe() {
         return String.format("Light #%d [%s, %dW] at (%.4f, %.4f) is %s",
                 id, type.getModel(), type.getWattage(), latitude, longitude, on ? "ON" : "OFF");

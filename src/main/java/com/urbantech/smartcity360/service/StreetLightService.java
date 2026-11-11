@@ -7,7 +7,7 @@ import com.urbantech.smartcity360.flyweight.StreetLightTypeFactory;
 
 import java.util.*;
 
-/** Generates a fleet of lights with and without Flyweight and measures the difference. */
+// Generates a fleet of lights with and without Flyweight and measures the difference.
 public class StreetLightService {
     private static final StreetLightService INSTANCE = new StreetLightService();
     public static StreetLightService getInstance() { return INSTANCE; }

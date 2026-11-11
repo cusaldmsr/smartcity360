@@ -1,6 +1,6 @@
 package com.urbantech.smartcity360.composite;
 
-/** Levels of the hierarchy: City > District > Street > Building. */
+//Levels of the hierarchy: City > District > Street > Building.
 public enum ZoneType {
     CITY("City"), DISTRICT("District"), STREET("Street"), BUILDING("Building");
 
@@ -8,7 +8,7 @@ public enum ZoneType {
     ZoneType(String label) { this.label = label; }
     public String getLabel() { return label; }
 
-    /** The only type a zone of this level may contain, or null for a leaf. */
+    //The only type a zone of this level may contain, or null for a leaf.
     public ZoneType childType() {
         return switch (this) {
             case CITY -> DISTRICT;

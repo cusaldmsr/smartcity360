@@ -5,7 +5,7 @@ import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 
-/** Concrete Decorator: appends an HMAC-SHA256 signature so the receiver can verify the sender. */
+//Concrete Decorator: appends an HMAC-SHA256 signature so the receiver can verify the sender.
 public class AuthenticationDecorator extends StreamDecorator {
     private static final byte[] SECRET = "SmartCity360-HMAC-Secret".getBytes(StandardCharsets.UTF_8);
 
